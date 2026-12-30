@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">FogVision</string>
+    <string name="camera_running">Camera running. Starting…</string>
+    <string name="camera_denied">Camera permission is required to show the view.</string>
+    <string name="camera_error">Camera error: %1$s</string>
+    <string name="status_on">Fog removal ON · %1$d fps</string>
+    <string name="status_off">Fog removal OFF · %1$d fps</string>
+    <string name="label_fog_switch">Fog removal</string>
+    <string name="label_strength">Strength</string>
+</resources>
