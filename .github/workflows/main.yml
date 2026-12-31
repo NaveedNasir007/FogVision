@@ -15,12 +15,14 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
+      # The Ubuntu runner already has an Android SDK with cmdline-tools installed.
+      # Call its sdkmanager by full path instead of android-actions/setup-android,
+      # which changes PATH and can pick up a legacy sdkmanager ('tools' package error).
       - name: Install Android SDK components
         run: |
-          yes | sdkmanager --licenses > /dev/null
-          sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+          SDKMANAGER="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_SDK_ROOT" --licenses > /dev/null || true
+          "$SDKMANAGER" --sdk_root="$ANDROID_SDK_ROOT" "platforms;android-34" "build-tools;34.0.0" "platform-tools"
 
       - uses: gradle/actions/setup-gradle@v4
         with:
@@ -29,7 +31,7 @@ jobs:
       - name: Build debug APK
         run: gradle :app:assembleDebug --no-daemon
 
-      - uses: actions/upload-artifact@v4   # v4 is the current major version
+      - uses: actions/upload-artifact@v4
         with:
           name: FogVision-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
